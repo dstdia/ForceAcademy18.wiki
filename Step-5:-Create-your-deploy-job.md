@@ -1,0 +1,1 @@
+Finally, you may want to automatically deploy successful builds.
