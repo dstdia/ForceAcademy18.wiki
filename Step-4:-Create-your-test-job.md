@@ -4,7 +4,7 @@ Again, there's a section where you can define a specific container configuration
 
 &nbsp;&nbsp;&nbsp;&nbsp;`tests:`\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`machine: true`\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`steps:`\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`steps:`
 
 Now, we checkout the code from our repo (it's not there automatically) and tell Circle to load the persisted workspace with SFDX installed and restore our cache.
 
@@ -13,13 +13,13 @@ Now, we checkout the code from our repo (it's not there automatically) and tell 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`at: ~/`\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`- restore_cache:`\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`keys:`\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`- sfdx-$CIRCLE_BUILD_NUM`\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`- sfdx-$CIRCLE_BUILD_NUM`
 
 Finally, we have to update the PATH environment variable so that the container knows what we're about to do when we call `sfdx`
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`- run:`\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`name: Update PATH and Define Environment Variable at Runtime`\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`command: echo 'export PATH=/home/circleci/sfdx/bin:$PATH' >> $BASH_ENV`\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`command: echo 'export PATH=/home/circleci/sfdx/bin:$PATH' >> $BASH_ENV`
 
 The test step itself is fairly simple: We create a scratch org, push the source, run the tests and delete the org.
 
@@ -33,6 +33,6 @@ The test step itself is fairly simple: We create a scratch org, push the source,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`sfdx force:apex:test:run -u testOrg -l RunLocalTests -r human -w 10 -c`\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`- run:`\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`name: Teardown`\ 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`command: sfdx force:org:delete -p -u testOrg`\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`command: sfdx force:org:delete -p -u testOrg`
 
 In the teardown section, you could add persistence for your test results if you want to create a build log. For that, attach your artefact storage (it can be text based or a database etc.) and persist your artefacts.
